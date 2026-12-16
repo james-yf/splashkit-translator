@@ -89,6 +89,18 @@ begin
 <%
     end # end if function
 %>
+<%#
+    5. Clean up string function parameters (if any)
+%>
+<%
+    function[:parameters].each do |param_name, param_data|
+      if param_data[:type] == 'string'
+%>
+      __skadapter__free__sklib_string(__skparam__<%= param_name %>);
+<%
+      end # end if is string
+    end # end parameters.each
+%>
 end;
 <%
   end # functions.each
